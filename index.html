@@ -1,0 +1,1071 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Life With Satbeer · Satbeer Creations</title>
+    <meta name="description" content="Satbeer Singh's world of technology, music creation and photos." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap"
+    />
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <style>
+      /* Bright look: warm cream, dark navy text, teal and orange-gold from the logo. */
+      :root, :root[data-theme="light"], :root[data-theme="dark"] {
+        color-scheme: light;
+        --x-cream: #fffaf2;
+        --x-navy: #1b2647;
+        --x-navy-2: #4b5573;
+        --x-teal: #12a39a;
+        --x-teal-ink: #0b7a74;
+        --x-orange: #f29a2e;
+        --x-orange-ink: #a9520a;
+        --x-sky: #7cc8f5;
+        --x-peach: #ffb48c;
+        --x-magenta: #f39ad9;
+        --x-shadow: 0 1px 2px rgb(27 38 71 / 0.05), 0 14px 36px rgb(27 38 71 / 0.09);
+        --x-shadow-lift: 0 2px 4px rgb(27 38 71 / 0.06), 0 22px 48px rgb(27 38 71 / 0.14);
+        --fill-primary-on: var(--x-cream);
+        --fill-primary: var(--x-navy);
+        --text-primary: var(--x-navy);
+        --text-secondary: var(--x-navy-2);
+        --text-primary-on: var(--x-cream);
+        --fill-tertiary: #f3ece1;
+        --stroke-primary: rgb(27 38 71 / 0.14);
+        --stroke-secondary: rgb(27 38 71 / 0.08);
+        --hover-wash: rgb(27 38 71 / 0.05);
+        --hero-surface: var(--x-cream);
+        --hero-text: var(--x-navy);
+        --hero-text-muted: var(--x-navy-2);
+        --hero-glass: rgb(255 255 255 / 0.75);
+        --hero-glass-stroke: rgb(27 38 71 / 0.1);
+      }
+      body { background: var(--x-cream); color: var(--x-navy); }
+      .page { padding-top: 0; }
+      section[id] { scroll-margin-top: 84px; }
+
+      /* Drifting gradient mesh behind everything */
+      .x-mesh { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+      .x-mesh i {
+        position: absolute;
+        width: 62vmax;
+        height: 62vmax;
+        border-radius: 50%;
+        opacity: 0.42;
+        will-change: transform;
+        animation: x-drift-a 30s ease-in-out infinite alternate;
+      }
+      .x-mesh i:nth-child(1) { top: -24vmax; left: -18vmax; background: radial-gradient(closest-side, var(--x-teal), transparent); }
+      .x-mesh i:nth-child(2) { top: -18vmax; right: -22vmax; background: radial-gradient(closest-side, var(--x-sky), transparent); animation-name: x-drift-b; animation-duration: 36s; }
+      .x-mesh i:nth-child(3) { bottom: -26vmax; left: -10vmax; background: radial-gradient(closest-side, var(--x-peach), transparent); animation-duration: 40s; animation-delay: -12s; }
+      .x-mesh i:nth-child(4) { bottom: -22vmax; right: -16vmax; background: radial-gradient(closest-side, var(--x-magenta), transparent); opacity: 0.32; animation-name: x-drift-b; animation-duration: 34s; animation-delay: -8s; }
+      @keyframes x-drift-a {
+        0% { transform: translate3d(0, 0, 0) scale(1); }
+        50% { transform: translate3d(10vmax, 8vmax, 0) scale(1.12); }
+        100% { transform: translate3d(-4vmax, 14vmax, 0) scale(0.94); }
+      }
+      @keyframes x-drift-b {
+        0% { transform: translate3d(0, 0, 0) scale(1.05); }
+        50% { transform: translate3d(-12vmax, 6vmax, 0) scale(0.92); }
+        100% { transform: translate3d(-6vmax, -8vmax, 0) scale(1.1); }
+      }
+
+      /* Scroll progress */
+      .x-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        z-index: 40;
+        background: linear-gradient(90deg, var(--x-teal), var(--x-sky) 45%, var(--x-orange));
+        transform-origin: 0 50%;
+        transform: scaleX(0);
+        pointer-events: none;
+      }
+
+      /* Frosted top bar */
+      .x-bar {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        margin-inline: calc(var(--gutter) * -1);
+        padding: 8px var(--gutter);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        background: rgb(255 255 255 / 0.6);
+        -webkit-backdrop-filter: blur(22px) saturate(1.6);
+        backdrop-filter: blur(22px) saturate(1.6);
+        border-bottom: 1px solid rgb(255 255 255 / 0.8);
+        box-shadow: 0 8px 28px rgb(27 38 71 / 0.06);
+      }
+      .x-logo { flex: none; display: flex; align-items: center; min-height: var(--tap); }
+      .x-logo img { height: 42px; width: auto; display: block; }
+      .x-bar nav { display: flex; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+      .x-bar nav::-webkit-scrollbar { display: none; }
+      .x-bar nav a {
+        position: relative;
+        flex: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: var(--tap);
+        min-width: var(--tap);
+        padding: 0 10px;
+        font: var(--type-label);
+        color: var(--x-navy-2);
+        text-decoration: none;
+        border-radius: var(--r-pill);
+        transition: color var(--dur-quick) var(--ease-out);
+      }
+      .x-bar nav a::after {
+        content: "";
+        position: absolute;
+        left: 10px;
+        right: 10px;
+        bottom: 8px;
+        height: 2px;
+        border-radius: 2px;
+        background: linear-gradient(90deg, var(--x-teal), var(--x-orange));
+        transform: scaleX(0);
+        transition: transform 300ms var(--ease-out);
+      }
+      .x-bar nav a:hover, .x-bar nav a[aria-current="true"] { color: var(--x-navy); }
+      .x-bar nav a:hover::after, .x-bar nav a[aria-current="true"]::after { transform: scaleX(1); }
+      @media (max-width: 599px) {
+        .x-logo img { height: 34px; }
+        .x-bar nav a { padding: 0 7px; font-size: var(--size-meta); }
+        .x-bar nav a::after { left: 7px; right: 7px; }
+      }
+
+      /* Hero: bright photo card with a cream fade under dark navy type */
+      .hero {
+        min-height: clamp(520px, 82vh, 680px);
+        background: var(--x-cream);
+        border: 1px solid rgb(255 255 255 / 0.9);
+        box-shadow: var(--x-shadow-lift);
+      }
+      .hero::after { display: none; }
+      .x-hero-media { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+      .x-hero-media .hero__img {
+        z-index: 0;
+        object-position: 78% 40%;
+        filter: brightness(1.16) saturate(1.08);
+        transform: translate3d(0, var(--py, 0px), 0) scale(1.12);
+        will-change: transform;
+      }
+      .x-hero-media::before, .x-hero-media::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+      .x-hero-media::before {
+        z-index: 1;
+        mix-blend-mode: screen;
+        background:
+          radial-gradient(55% 70% at 88% 8%, rgb(124 200 245 / 0.4), transparent 70%),
+          radial-gradient(50% 60% at 62% 100%, rgb(255 180 140 / 0.4), transparent 70%);
+      }
+      .x-hero-media::after {
+        z-index: 2;
+        background:
+          linear-gradient(90deg, var(--x-cream) 0%, var(--x-cream) 40%, rgb(255 250 242 / 0.86) 50%, rgb(255 250 242 / 0) 70%),
+          linear-gradient(to top, rgb(255 250 242 / 0.55), transparent 28%);
+      }
+      .hero__copy { max-width: min(40rem, 52%); }
+      .hero__eyebrow { color: var(--x-teal-ink); box-shadow: 0 4px 14px rgb(27 38 71 / 0.06); }
+      .hero h1 { font-size: clamp(42px, 6.4vw, 72px); line-height: 1.02; letter-spacing: -0.02em; max-width: 11ch; }
+      .x-word {
+        display: inline-block;
+        padding: 0.04em 0 0.1em;
+        background: linear-gradient(100deg, var(--x-navy) 0%, var(--x-navy) 38%, var(--x-teal-ink) 46%, var(--x-orange-ink) 53%, var(--x-navy) 62%, var(--x-navy) 100%);
+        background-size: 300% 100%;
+        background-position: 100% 0;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: var(--x-navy);
+        -webkit-text-fill-color: transparent;
+        animation: x-rise 900ms var(--ease-out) both, x-shimmer 7s ease-in-out infinite;
+        animation-delay: calc(var(--i) * 150ms + 150ms), calc(var(--i) * 220ms + 1.6s);
+      }
+      @keyframes x-rise {
+        from { opacity: 0; transform: translateY(0.45em); filter: blur(12px); }
+        to { opacity: 1; transform: none; filter: blur(0); }
+      }
+      @keyframes x-shimmer {
+        0% { background-position: 100% 0; }
+        45%, 100% { background-position: 0% 0; }
+      }
+      .x-sub { font: var(--type-lede); letter-spacing: 0.04em; color: var(--x-teal-ink); min-height: 1.3em; }
+      .x-ch { opacity: 0; animation: x-show 1ms linear forwards; animation-delay: calc(var(--i) * 42ms + 750ms); }
+      @keyframes x-show { to { opacity: 1; } }
+      .x-typing::after {
+        content: "";
+        display: inline-block;
+        width: 2px;
+        height: 1em;
+        margin-left: 3px;
+        vertical-align: -0.15em;
+        background: var(--x-orange);
+        animation: x-blink 900ms steps(1) infinite;
+      }
+      @keyframes x-blink { 50% { opacity: 0; } }
+      .hero__sub { color: var(--x-navy); }
+      .x-late { animation: x-up 800ms var(--ease-out) both; animation-delay: var(--d, 0ms); }
+      @keyframes x-up { from { opacity: 0; translate: 0 16px; } to { opacity: 1; translate: 0 0; } }
+      @media (max-width: 899px) {
+        .x-hero-media { position: relative; inset: auto; height: clamp(260px, 72vw, 440px); flex: none; }
+        .x-hero-media .hero__img { object-position: 80% 30%; }
+        .x-hero-media::after { background: linear-gradient(to top, var(--x-cream) 0%, rgb(255 250 242 / 0.7) 22%, rgb(255 250 242 / 0) 48%); }
+        .hero .hero__copy { max-width: none; padding-top: 0; margin-top: -64px; position: relative; }
+      }
+
+      /* Headings and accents */
+      .head__eyebrow { color: var(--x-teal-ink); letter-spacing: 0.06em; text-transform: uppercase; font-weight: var(--weight-medium); }
+      .head h2 { color: var(--x-navy); }
+
+      /* Buttons: magnetic, with a sheen sweep */
+      .x-mag {
+        --x-sheen: rgb(18 163 154 / 0.18);
+        min-height: var(--tap);
+        padding: 10px 18px;
+        border-radius: var(--r-pill);
+        font: var(--type-label);
+        color: var(--x-navy);
+        background-color: #fff;
+        background-image: linear-gradient(110deg, transparent 38%, var(--x-sheen) 50%, transparent 62%);
+        background-size: 260% 100%;
+        background-position: 130% 0;
+        background-repeat: no-repeat;
+        border: 1px solid rgb(27 38 71 / 0.12);
+        box-shadow: 0 2px 10px rgb(27 38 71 / 0.08);
+        transform: translate3d(var(--mx, 0px), var(--my, 0px), 0);
+        transition: transform 350ms var(--ease-out), box-shadow 250ms var(--ease-out), background-position 0s;
+      }
+      .x-mag:hover {
+        background-position: -30% 0;
+        box-shadow: 0 10px 26px rgb(11 122 116 / 0.22);
+        transition: transform 150ms linear, box-shadow 250ms var(--ease-out), background-position 900ms var(--ease-out);
+      }
+      .x-cta {
+        --x-sheen: rgb(255 255 255 / 0.45);
+        color: #fff;
+        background-color: var(--x-teal-ink);
+        background-image:
+          linear-gradient(110deg, transparent 38%, var(--x-sheen) 50%, transparent 62%),
+          linear-gradient(135deg, var(--x-teal-ink), #155e86);
+        background-size: 260% 100%, 100% 100%;
+        border-color: transparent;
+      }
+      .x-cta:hover { background-position: -30% 0, 0 0; }
+      .btn.x-cta[target="_blank"]::after { color: inherit; }
+      .x-ghost { border: 1.5px solid var(--x-orange); }
+      .x-listen { position: relative; }
+      .x-listen::before {
+        content: "";
+        position: absolute;
+        inset: -1px;
+        border-radius: inherit;
+        border: 2px solid var(--x-teal);
+        pointer-events: none;
+        animation: x-ring 2.4s var(--ease-out) infinite;
+      }
+      @keyframes x-ring {
+        0% { transform: scale(1); opacity: 0.7; }
+        80%, 100% { transform: scale(1.25, 1.55); opacity: 0; }
+      }
+
+      /* White cards with soft shadows */
+      .cards > div {
+        background: #fff;
+        border-radius: var(--r-l);
+        border: 1px solid rgb(255 255 255 / 0.9);
+        box-shadow: var(--x-shadow);
+      }
+      .x-fact h3 { color: var(--x-teal-ink); }
+      .x-fact:nth-child(2) h3 { color: var(--x-orange-ink); }
+
+      /* Tool marquee */
+      .x-marquee { overflow: hidden; padding: 6px 0 10px; }
+      .x-tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+      .x-tools li {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 16px;
+        border-radius: var(--r-pill);
+        font: var(--type-label);
+        color: var(--x-navy);
+        background: #fff;
+        border: 1px solid rgb(18 163 154 / 0.35);
+        box-shadow: 0 4px 14px rgb(27 38 71 / 0.06);
+        white-space: nowrap;
+      }
+      .x-tools li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--x-teal); }
+      .x-tools li:nth-child(even) { border-color: rgb(242 154 46 / 0.45); }
+      .x-tools li:nth-child(even)::before { background: var(--x-orange); }
+      .x-marquee.is-looping {
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+        mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+      }
+      .x-marquee.is-looping .x-tools { flex-wrap: nowrap; gap: 0; width: max-content; animation: x-marquee 24s linear infinite; }
+      .x-marquee.is-looping .x-tools li { margin-right: 10px; }
+      .x-marquee.is-looping:hover .x-tools { animation-play-state: paused; }
+      @keyframes x-marquee { to { transform: translate3d(-50%, 0, 0); } }
+
+      /* Photo beside text, and smaller insets */
+      .x-split { display: grid; gap: 20px; align-items: center; }
+      .x-split > img, .x-inset {
+        width: 100%;
+        border-radius: var(--r-l);
+        border: 5px solid #fff;
+        box-shadow: var(--x-shadow-lift);
+        object-fit: cover;
+        aspect-ratio: 3 / 4;
+        display: block;
+      }
+      .x-split > img { max-height: 520px; }
+      .x-inset { max-width: 220px; }
+      .x-split .prose p { font: var(--type-body); font-size: var(--size-prose); color: var(--x-navy-2); }
+      .x-split .prose p strong { color: var(--x-navy); font-weight: var(--weight-medium); }
+      .x-stack { display: grid; gap: 16px; min-width: 0; }
+      @media (min-width: 761px) {
+        .x-split { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 32px; }
+        .x-split--rev { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); }
+        .x-split--rev .x-inset { max-width: none; }
+        .x-split--tech { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+      }
+      .x-inset-fig { margin: 0; display: grid; gap: 10px; }
+      .x-inset.x-inset--land { aspect-ratio: 4 / 3; max-width: none; }
+      .x-inset-fig figcaption { font: var(--type-small); color: var(--x-navy-2); padding-inline: 4px; }
+
+      /* Featured video card */
+      .x-video {
+        display: grid;
+        gap: 20px;
+        align-items: center;
+        padding: 14px;
+        border-radius: var(--r-xl);
+        background: #fff;
+        border: 1px solid rgb(255 255 255 / 0.9);
+        box-shadow: var(--x-shadow-lift);
+      }
+      .x-video__frame { border-radius: var(--r-l); overflow: hidden; background: var(--x-navy); aspect-ratio: 406 / 720; max-height: 72vh; justify-self: center; width: 100%; max-width: 360px; }
+      .x-video__frame { position: relative; }
+      .x-video video { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .x-video__poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; transition: opacity 400ms var(--ease-out); }
+      .x-video.is-playing .x-video__poster { opacity: 0; }
+      .x-video__copy { display: grid; gap: 10px; padding: 4px 8px 8px; }
+      .x-video__tag { display: inline-flex; align-items: center; gap: 10px; font: var(--type-tag); color: var(--x-orange-ink); text-transform: uppercase; letter-spacing: 0.08em; }
+      .x-video h3 { font: var(--type-title); color: var(--x-navy); }
+      .x-video__copy p:last-child { color: var(--x-navy-2); }
+      @media (min-width: 761px) {
+        .x-video { grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 32px; padding: 18px; }
+        .x-video__copy { padding: 0 24px 0 0; }
+      }
+
+      .band img { box-shadow: var(--x-shadow); }
+      .x-kb { overflow: hidden; border-radius: var(--r-xl); box-shadow: var(--x-shadow); }
+      .x-kb img { border-radius: 0; box-shadow: none; transform-origin: 62% 42%; animation: x-kb 26s ease-in-out infinite alternate; }
+      @keyframes x-kb { from { transform: scale(1); } to { transform: scale(1.14) translate3d(-1.5%, 1%, 0); } }
+
+      /* Song cards */
+      .x-song {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+        transition: transform 500ms var(--ease-out), box-shadow 300ms var(--ease-out);
+      }
+      .x-song.is-tilting { transition: transform 90ms linear, box-shadow 300ms var(--ease-out); box-shadow: var(--x-shadow-lift); }
+      .x-song__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+      .x-song .x-lang { font: var(--type-tag); color: var(--x-orange-ink); text-transform: uppercase; letter-spacing: 0.08em; }
+      .x-song .links { margin-top: auto; padding-top: 6px; }
+      .x-eq { flex: none; display: inline-flex; align-items: flex-end; gap: 3px; height: 18px; }
+      .x-eq i {
+        width: 3px;
+        height: 100%;
+        border-radius: 2px;
+        background: linear-gradient(to top, var(--x-teal), var(--x-orange));
+        transform-origin: 50% 100%;
+        animation: x-eq 900ms ease-in-out infinite alternate;
+      }
+      .x-eq i:nth-child(1) { transform: scaleY(0.5); animation-duration: 820ms; }
+      .x-eq i:nth-child(2) { transform: scaleY(0.9); animation-duration: 640ms; animation-delay: -200ms; }
+      .x-eq i:nth-child(3) { transform: scaleY(0.35); animation-duration: 960ms; animation-delay: -420ms; }
+      .x-eq i:nth-child(4) { transform: scaleY(0.7); animation-duration: 720ms; animation-delay: -120ms; }
+      @keyframes x-eq { from { transform: scaleY(0.2); } to { transform: scaleY(1); } }
+
+      /* Writings */
+      .x-writings { align-items: start; }
+      .x-writing { display: flex; flex-direction: column; gap: 12px; }
+      .x-writing .x-wtag { font: var(--type-tag); color: var(--x-orange-ink); text-transform: uppercase; letter-spacing: 0.08em; }
+      .x-writing h3 { color: var(--x-navy); }
+      .x-wbody { display: grid; gap: 1em; color: var(--x-navy-2); font: var(--type-body); }
+      .x-wbody p { margin: 0; }
+      .x-wbody strong { color: var(--x-navy); font-weight: var(--weight-medium); }
+      .x-wbody--poem p { font-style: italic; }
+      .x-more {
+        display: none;
+        align-self: flex-start;
+        min-height: var(--tap);
+        padding: 0 16px;
+        border-radius: var(--r-pill);
+        border: 1.5px solid var(--x-orange);
+        background: #fff;
+        color: var(--x-navy);
+        font: var(--type-label);
+        cursor: pointer;
+      }
+      @media (max-width: 760px) {
+        .x-js .x-writing--long .x-more { display: inline-flex; align-items: center; }
+        .x-js .x-writing--long:not(.is-open) .x-wbody {
+          max-height: 15em;
+          overflow: hidden;
+          -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent);
+          mask-image: linear-gradient(to bottom, #000 60%, transparent);
+        }
+      }
+
+      /* Novel */
+      .x-novel {
+        display: grid;
+        gap: 24px;
+        padding: 18px;
+        border-radius: var(--r-xl);
+        background: #fff;
+        border: 1px solid rgb(255 255 255 / 0.9);
+        box-shadow: var(--x-shadow-lift);
+      }
+      .x-novel__cover { margin: 0; justify-self: center; width: 100%; max-width: 300px; perspective: 1200px; }
+      .x-novel__cover img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 671 / 1000;
+        object-fit: contain;
+        border-radius: 4px 10px 10px 4px;
+        box-shadow: inset 6px 0 10px rgb(0 0 0 / 0.18), -2px 0 0 rgb(27 38 71 / 0.25), 0 18px 40px rgb(27 38 71 / 0.28);
+        transform: rotateY(-8deg);
+        transform-origin: 0 50%;
+        transition: transform 600ms var(--ease-out);
+      }
+      .x-novel__cover:hover img { transform: rotateY(0deg); }
+      .x-novel__copy { display: grid; gap: 14px; align-content: start; min-width: 0; }
+      .x-novel__copy h3 { font: var(--type-title); color: var(--x-navy); }
+      .x-novel__sub { font: var(--type-label); color: var(--x-orange-ink); }
+      .x-novel__copy > p { color: var(--x-navy-2); font: var(--type-body); }
+      .x-audio {
+        display: grid;
+        gap: 10px;
+        margin-top: 6px;
+        padding: 14px;
+        border-radius: var(--r-l);
+        background: var(--x-cream);
+        border: 1px solid rgb(18 163 154 / 0.25);
+      }
+      .x-audio__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+      .x-audio__head h4 { font: var(--type-label); font-weight: var(--weight-medium); color: var(--x-navy); margin: 0; }
+      .x-audio__head span { font: var(--type-small); color: var(--x-navy-2); }
+      .x-audio audio { width: 100%; height: var(--tap); }
+      .x-tracks { list-style: none; margin: 0; padding: 0; display: grid; max-height: 320px; overflow-y: auto; }
+      .x-tracks button {
+        width: 100%;
+        min-height: var(--tap);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 10px;
+        border: 0;
+        border-radius: var(--r-s);
+        background: transparent;
+        color: var(--x-navy);
+        font: var(--type-small);
+        text-align: left;
+        cursor: pointer;
+      }
+      .x-tracks button:hover { background: #ecf3eb; }
+      .x-tracks b { flex: none; width: 2ch; font-weight: var(--weight-regular); color: var(--x-navy-2); font-variant-numeric: tabular-nums; }
+      .x-tracks button[aria-current="true"] { background: #dceee6; font-weight: var(--weight-medium); }
+      .x-tracks button[aria-current="true"] b { color: var(--x-navy); font-weight: var(--weight-medium); }
+      .x-tracks button[disabled] { opacity: 0.5; cursor: not-allowed; }
+      .x-tracks button[disabled]:hover { background: transparent; }
+      .x-tracks .x-lock { flex: none; width: 14px; height: 14px; margin-left: auto; color: var(--x-navy-2); }
+      .x-tracks-toggle { display: none; }
+      @media (max-width: 760px) {
+        .x-tracks { max-height: none; }
+        .x-js .x-audio:not(.is-open) .x-tracks li:nth-child(n + 6) { display: none; }
+        .x-js .x-tracks-toggle { display: inline-flex; align-items: center; }
+      }
+      @media (min-width: 761px) {
+        .x-novel { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 36px; padding: 28px; }
+        .x-novel__cover { align-self: start; }
+      }
+
+      /* Gallery and lightbox */
+      .x-gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+      @media (max-width: 760px) { .x-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      .x-gallery button {
+        padding: 0;
+        border: 4px solid #fff;
+        border-radius: var(--r-m);
+        overflow: hidden;
+        background: #fff;
+        cursor: zoom-in;
+        aspect-ratio: 3 / 4;
+        box-shadow: var(--x-shadow);
+        transition: box-shadow 400ms var(--ease-out);
+      }
+      .x-gallery button:hover { box-shadow: var(--x-shadow-lift); }
+      .x-gallery img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 10px; transition: transform 700ms var(--ease-out); }
+      .x-gallery button:hover img { transform: scale(1.08); }
+      .x-lightbox {
+        border: 0;
+        padding: 0;
+        background: transparent;
+        max-width: 100vw;
+        max-height: 100vh;
+        width: 100vw;
+        height: 100vh;
+      }
+      .x-lightbox::backdrop {
+        background: rgb(255 250 242 / 0.86);
+        -webkit-backdrop-filter: blur(14px);
+        backdrop-filter: blur(14px);
+      }
+      .x-lightbox[open] { display: grid; place-items: center; }
+      .x-lightbox[open]::backdrop { animation: x-fadein 300ms var(--ease-out); }
+      @keyframes x-fadein { from { opacity: 0; } }
+      .x-lightbox figure { margin: 0; display: grid; place-items: center; padding: 56px 16px 16px; }
+      .x-lightbox img { max-width: 100%; max-height: 82vh; border-radius: var(--r-l); border: 6px solid #fff; box-shadow: 0 30px 80px rgb(27 38 71 / 0.25); }
+      .x-lightbox[open] img { animation: x-pop 480ms var(--ease-out) both; }
+      @keyframes x-pop { from { opacity: 0; transform: scale(0.86); } to { opacity: 1; transform: none; } }
+      .x-close {
+        position: fixed;
+        top: 12px;
+        right: 12px;
+        width: var(--tap);
+        height: var(--tap);
+        border-radius: 50%;
+        border: 1px solid rgb(27 38 71 / 0.12);
+        background: #fff;
+        box-shadow: var(--x-shadow);
+        color: var(--x-navy);
+        font: var(--type-heading);
+        cursor: pointer;
+      }
+
+      /* Connect */
+      .x-connect {
+        text-align: center;
+        padding: clamp(32px, 6vw, 64px) var(--gutter);
+        border-radius: var(--r-xl);
+        border: 1px solid rgb(255 255 255 / 0.9);
+        box-shadow: var(--x-shadow-lift);
+        background:
+          radial-gradient(30rem 16rem at 15% 0%, rgb(18 163 154 / 0.16), transparent 70%),
+          radial-gradient(30rem 16rem at 85% 100%, rgb(255 180 140 / 0.3), transparent 70%),
+          #fff;
+        display: grid;
+        gap: 16px;
+        justify-items: center;
+      }
+      .x-connect h2 { font: var(--type-display); color: var(--x-navy); }
+      .x-connect p { color: var(--x-navy-2); font: var(--type-body); max-width: 36ch; }
+      .x-connect .links { justify-content: center; }
+
+      /* Footer */
+      .x-foot { display: grid; gap: 10px; justify-items: center; text-align: center; padding-top: 24px; border-top: 1px solid var(--stroke-secondary); }
+      .x-foot p { font: var(--type-small); color: var(--x-navy-2); }
+      .x-foot .fineprint { font: var(--type-caption); }
+
+      /* Scroll reveals: sections slide up, cards follow in a stagger */
+      .x-js .x-fade { opacity: 0; translate: 0 36px; transition: opacity 800ms var(--ease-out), translate 800ms var(--ease-out); }
+      .x-js .x-fade.is-in { opacity: 1; translate: 0 0; }
+      .x-js .x-fade :is(.cards, .x-gallery) > * {
+        opacity: 0;
+        translate: 0 28px;
+        transition: opacity 700ms var(--ease-out), translate 700ms var(--ease-out), transform 500ms var(--ease-out), box-shadow 300ms var(--ease-out);
+        transition-delay: calc(var(--i, 0) * 110ms + 200ms), calc(var(--i, 0) * 110ms + 200ms), 0s, 0s;
+      }
+      .x-js .x-fade.is-in :is(.cards, .x-gallery) > * { opacity: 1; translate: 0 0; }
+      .x-js .x-fade .cards > .x-song.is-tilting { transition-duration: 700ms, 700ms, 90ms, 300ms; }
+
+      /* Reduced motion: keep the bright look, drop the movement */
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .x-mesh i, .x-word, .x-ch, .x-late, .x-typing::after, .x-kb img, .x-eq i, .x-listen::before,
+        .x-lightbox[open] img, .x-lightbox[open]::backdrop { animation: none !important; }
+        .x-word, .x-ch, .x-late { opacity: 1; filter: none; transform: none; }
+        .x-listen::before { display: none; }
+        .x-js .x-fade, .x-js .x-fade :is(.cards, .x-gallery) > * { opacity: 1; translate: none; transition: none; }
+        .x-mag, .x-song, .x-gallery img { transition: none; transform: none; }
+        .x-gallery button:hover img { transform: none; }
+        .x-novel__cover img { transform: none; transition: none; }
+        .x-hero-media .hero__img { transform: scale(1.02); }
+      }
+    </style>
+    <script>document.documentElement.classList.add("x-js");</script>
+  </head>
+  <body>
+    <div class="x-mesh" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="x-progress" aria-hidden="true"></div>
+    <div class="page" id="top">
+      <header class="x-bar">
+        <a class="x-logo" href="#top" aria-label="Satbeer Creations, back to top"><img src="logo.png" alt="Satbeer Creations" /></a>
+        <nav aria-label="Sections">
+          <a href="#tech">Tech</a>
+          <a href="#music">Music</a>
+          <a href="#writings">Writings</a>
+          <a href="#novel">Novel</a>
+          <a href="#photos">Photos</a>
+          <a href="#connect">Connect</a>
+        </nav>
+      </header>
+
+      <main class="main">
+        <section class="hero">
+          <div class="x-hero-media"><img class="hero__img x-hero-img" src="hero.jpg" alt="Satbeer in a dark neon music and tech studio" /></div>
+          <div class="hero__copy">
+            <p class="hero__eyebrow x-late" style="--d: 0ms">Satbeer Creations</p>
+            <h1><span class="x-word" style="--i: 0">Life</span> <span class="x-word" style="--i: 1">With</span> <span class="x-word" style="--i: 2">Satbeer</span></h1>
+            <p class="x-sub">Technology · Music · Moments</p>
+            <p class="hero__sub x-late" style="--d: 1900ms">IT professional by day, creator by night — building with AI, making music, and capturing life.</p>
+            <div class="links x-late" style="--d: 2150ms">
+              <a class="btn x-mag x-cta" href="https://www.instagram.com/satbes/" target="_blank" rel="noopener">Follow on Instagram</a>
+              <a class="btn x-mag x-ghost" href="#music">Listen to my songs</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="section x-fade" id="about">
+          <div class="head">
+            <p class="head__eyebrow">About</p>
+            <h2>Hi, I'm Satbeer.</h2>
+          </div>
+          <div class="x-split">
+            <img src="guitar_selfie.jpg" alt="Satbeer in a green kurta with a guitar behind him" loading="lazy" />
+            <div class="x-stack">
+              <div class="prose">
+                <p><strong>A Sikh Punjabi from Greater Noida, India</strong>, and a Service Delivery Manager in IT.</p>
+                <p>I'm a curious learner, not a born techie. I'm teaching myself AI step by step, and sharing the journey here.</p>
+              </div>
+              <div class="cards">
+                <div class="x-fact"><h3>20+ years</h3><p>in IT</p></div>
+                <div class="x-fact"><h3>Music</h3><p>Making music with AI</p></div>
+                <div class="x-fact"><h3>Every day</h3><p>Learning something new</p></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section x-fade" id="tech">
+          <div class="head">
+            <p class="head__eyebrow">Tech</p>
+            <h2>Building with AI</h2>
+          </div>
+          <figure class="band x-kb">
+            <img src="tech.jpg" alt="Glowing AI workflow nodes above a laptop" loading="lazy" />
+          </figure>
+          <div class="x-split x-split--rev x-split--tech">
+            <div class="x-stack">
+              <div class="prose">
+                <p><strong>AI automations with n8n, on my own server:</strong> daily LinkedIn posts written by AI, IT infographics, and an AI voice assistant experiment.</p>
+                <p>I explore the latest tools: Google Gemini and Nano Banana for images, Google Flow and Veo for video, and Suno for music.</p>
+              </div>
+              <div class="x-marquee">
+                <ul class="x-tools" aria-label="Tools I use">
+                  <li>n8n</li>
+                  <li>Gemini</li>
+                  <li>Nano Banana</li>
+                  <li>Google Flow</li>
+                  <li>Veo</li>
+                  <li>Suno</li>
+                  <li>Claude</li>
+                </ul>
+              </div>
+            </div>
+            <figure class="x-inset-fig">
+              <img class="x-inset x-inset--land" src="friends_culture_day.jpg" alt="Satbeer with four colleague friends at an office culture day" loading="lazy" />
+              <figcaption>With friends at Culture Day 2026</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="section x-fade" id="music">
+          <div class="head">
+            <p class="head__eyebrow">Music</p>
+            <h2>Music Creation</h2>
+            <p class="head__sub">My own tunes and lyrics in Hindi and Punjabi, brought to life with AI production.</p>
+          </div>
+          <figure class="band">
+            <img src="music.jpg" alt="A night music production desk in neon light" loading="lazy" />
+          </figure>
+          <div class="x-split x-split--rev">
+            <div class="cards">
+              <div class="x-song">
+                <div class="x-song__top"><p class="x-lang">Hindi · Romantic</p><span class="x-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+                <h3>Dil Mera Aise Tadpaaye</h3>
+                <p>My own tune: a romantic Hindi song of longing.</p>
+                <div class="links"><a class="btn x-mag x-listen" href="https://suno.com/song/6abe2e17-b0f2-4f8d-9dc1-a2a01a1c5823" target="_blank" rel="noopener">Listen</a></div>
+              </div>
+              <div class="x-song">
+                <div class="x-song__top"><p class="x-lang">Punjabi · Sufi-folk</p><span class="x-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+                <h3>Teri Yaad Di Chhaan</h3>
+                <p>A Punjabi Sufi-folk ballad.</p>
+                <div class="links"><a class="btn x-mag x-listen" href="https://suno.com/song/489494e4-e645-4c21-9d8b-69165f55dbf2" target="_blank" rel="noopener">Listen</a></div>
+              </div>
+              <div class="x-song">
+                <div class="x-song__top"><p class="x-lang">Original · Music video</p><span class="x-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+                <h3>Dil Ne Tera Dar Chuna</h3>
+                <p>An original song, made into an AI music video.</p>
+                <div class="links"><span class="chip">Video coming soon</span></div>
+              </div>
+            </div>
+            <img class="x-inset" src="guitar_selfie.jpg" alt="Satbeer in a green kurta, a guitar behind him" loading="lazy" />
+          </div>
+        </section>
+
+        <section class="section x-fade" id="writings" data-nav="Writings">
+          <div class="head">
+            <p class="head__eyebrow">Writings</p>
+            <h2>Writings</h2>
+            <p class="head__sub">Words I write when the guitar is resting. In English, Hindi and Punjabi.</p>
+          </div>
+          <div class="cards x-writings">
+            <article class="x-writing x-writing--long">
+              <p class="x-wtag">Essay · English</p>
+              <h3>Begin Badly, Keep Going</h3>
+              <div class="x-wbody" id="w-essay">
+                <p>For a long time I told myself I was "not technical." I said it so often it became a fact.</p>
+                <p>Then I built my first small automation. It was clumsy. It broke twice. But when it finally ran on its own while I slept, I felt a thrill I'd almost forgotten: not knowing something, and learning it anyway.</p>
+                <p><strong>Experience is a shortcut, not a weight.</strong> Years of solving other people's problems taught me which problems are worth solving. I don't want to build clever things. I want to build useful ones.</p>
+                <p><strong>Curiosity beats talent.</strong> I don't need to understand every line of code. I need to ask good questions, and keep asking until the answer makes sense.</p>
+                <p><strong>Small and daily beats big and someday.</strong> One lesson a morning. One song on a weekend. One page of my own on the internet. None of it is impressive alone. Together, it's a new chapter.</p>
+                <p><strong>Fear of looking foolish is the only real limit.</strong> The day I stopped worrying about asking "basic" questions, everything got lighter.</p>
+                <p>So if something has been waiting for you, whether guitar, writing, a business or a new language, don't wait for the perfect moment. Pick one thing. Begin badly. Keep going.</p>
+              </div>
+              <button class="x-more" type="button" aria-expanded="false" aria-controls="w-essay">Read more</button>
+            </article>
+            <article class="x-writing">
+              <p class="x-wtag">Poem · Hindi</p>
+              <h3>Pahadon Ki Chitthi</h3>
+              <div class="x-wbody x-wbody--poem">
+                <p>Dehradun ki subah ne dheere se kaha,<br />"Itni jaldi mein kahan, musafir? Zara theher ja."<br />Dhundh ke parde mein chhupe the chehre pedon ke,<br />Aur hawa mein ghuli thi khushboo kullhad wali chai ki.</p>
+                <p>Shehar ki bheed mein jo saans adhoori thi,<br />Woh pahadon ne poori kar di, bina kuch kahe.<br />Nadi ki awaaz mein ek purana geet tha,<br />Jo bachpan mein kahin suna tha, aur bhool gaya tha.</p>
+                <p>Laut aaya hoon shehar, phir wahi raftaar,<br />Par jeb mein rakh laaya hoon thoda sa sukoon,<br />Thodi si dhoop, ek mod ki yaad,<br />Aur ek waada: phir aaunga, pahadon, phir aaunga.</p>
+              </div>
+            </article>
+            <article class="x-writing">
+              <p class="x-wtag">Poem · Punjabi</p>
+              <h3>Yaariyan</h3>
+              <div class="x-wbody x-wbody--poem">
+                <p>Na koi shart, na koi hisaab,<br />Yaaran naal hi sajde khwaab.<br />Thakke hoye din di shaam vi,<br />Hass ke kehnde, "Chal, chaliye janaab!"</p>
+                <p>Dukh vando taan adha reh jaanda,<br />Khushi vando taan dooni ho jaandi.<br />Paisa, ohda, naam, sab aunde-jaande,<br />Par yaari, yaaro, umraan tak rehndi.</p>
+                <p>Guitar di taar te jad geet chhidda,<br />Saare yaar ral ke gaun lag painde.<br />Ehi ne meriyan asli daulataan,<br />Jo dil de sab ton nede rehnde.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section x-fade" id="novel" data-nav="Novel">
+          <div class="head">
+            <p class="head__eyebrow">Novel</p>
+            <h2>My Novel</h2>
+          </div>
+          <article class="x-novel">
+            <figure class="x-novel__cover">
+              <img src="novel_cover.jpg" alt="Book cover of The Knot That Moves" width="671" height="1000" loading="lazy" />
+            </figure>
+            <div class="x-novel__copy">
+              <h3>The Knot That Moves</h3>
+              <p class="x-novel__sub">A novel of AutoKinetix Digital, 2026–2046</p>
+              <p>A story I imagined about the next twenty years: late nights, a robot called Kinny, an assistant called Honey, and the people who hold the rope. In English and Hindi, with a Hindi audiobook.</p>
+              <div class="links">
+                <a class="btn x-mag x-cta" href="novel/The-Knot-That-Moves-sample.pdf" target="_blank" rel="noopener">Read a free sample (English)</a>
+                <a class="btn x-mag x-ghost" href="novel/Woh-Gaanth-Jo-Chalti-Hai-sample.pdf" target="_blank" rel="noopener" lang="hi">हिंदी में पढ़ें · <span lang="en">Read a free sample (Hindi)</span></a>
+              </div>
+              <p class="fineprint">Full English edition coming soon on Amazon Kindle.</p>
+              <p class="fineprint">A work of fiction. Free samples in English and Hindi; the full editions are coming soon.</p>
+              <div class="x-audio">
+                <div class="x-audio__head">
+                  <h4>Hindi audiobook · <span lang="hi-Latn">Woh Gaanth Jo Chalti Hai</span></h4>
+                  <span>Free preview: Prologue + 2 chapters</span>
+                </div>
+                <audio controls preload="none" controlsList="nodownload" oncontextmenu="return false" aria-label="Audiobook player"></audio>
+                <ol class="x-tracks" id="x-tracks">
+                  <li><button type="button" data-src="novel/audio-hindi/00.mp3" aria-current="true"><b>0</b>Prologue · The Counter</button></li>
+                  <li><button type="button" data-src="novel/audio-hindi/01.mp3"><b>1</b>Chapter 1 · Two A.M. Is a Time Zone</button></li>
+                  <li><button type="button" data-src="novel/audio-hindi/02.mp3"><b>2</b>Chapter 2 · Honey Makes a Call</button></li>
+                  <li><button type="button" disabled aria-disabled="true"><b>3</b>Chapter 3 · Launch Day, Lassi and Lightning<svg class="x-lock" viewBox="0 0 16 16" aria-label="Locked" role="img"><path fill="currentColor" d="M5 7V5a3 3 0 0 1 6 0v2h.5A1.5 1.5 0 0 1 13 8.5v5a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 3 13.5v-5A1.5 1.5 0 0 1 4.5 7H5zm1.5 0h3V5a1.5 1.5 0 0 0-3 0v2z"/></svg></button></li>
+                  <li><button type="button" disabled aria-disabled="true"><b>4</b>Chapter 4 · The Resignation Letter Honey Didn't Write<svg class="x-lock" viewBox="0 0 16 16" aria-label="Locked" role="img"><path fill="currentColor" d="M5 7V5a3 3 0 0 1 6 0v2h.5A1.5 1.5 0 0 1 13 8.5v5a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 3 13.5v-5A1.5 1.5 0 0 1 4.5 7H5zm1.5 0h3V5a1.5 1.5 0 0 0-3 0v2z"/></svg></button></li>
+                  <li><button type="button" disabled aria-disabled="true"><b>5</b>Chapter 5 · The Boy From Dadri<svg class="x-lock" viewBox="0 0 16 16" aria-label="Locked" role="img"><path fill="currentColor" d="M5 7V5a3 3 0 0 1 6 0v2h.5A1.5 1.5 0 0 1 13 8.5v5a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 3 13.5v-5A1.5 1.5 0 0 1 4.5 7H5zm1.5 0h3V5a1.5 1.5 0 0 0-3 0v2z"/></svg></button></li>
+                  <li><button type="button" disabled aria-disabled="true"><b>6</b>Chapter 6 · The Ledger<svg class="x-lock" viewBox="0 0 16 16" aria-label="Locked" role="img"><path fill="currentColor" d="M5 7V5a3 3 0 0 1 6 0v2h.5A1.5 1.5 0 0 1 13 8.5v5a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 3 13.5v-5A1.5 1.5 0 0 1 4.5 7H5zm1.5 0h3V5a1.5 1.5 0 0 0-3 0v2z"/></svg></button></li>
+                  <li><button type="button" disabled aria-disabled="true"><b>7</b>Chapter 7 · Voices in a Hundred Accents<svg class="x-lock" viewBox="0 0 16 16" aria-label="Locked" role="img"><path fill="currentColor" d="M5 7V5a3 3 0 0 1 6 0v2h.5A1.5 1.5 0 0 1 13 8.5v5a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 3 13.5v-5A1.5 1.5 0 0 1 4.5 7H5zm1.5 0h3V5a1.5 1.5 0 0 0-3 0v2z"/></svg></button></li>
+                  <li><button type="button" disabled aria-disabled="true"><b>8</b>Chapter 8 · The Digital Twin of Skyline Greens<svg class="x-lock" viewBox="0 0 16 16" aria-label="Locked" role="img"><path fill="currentColor" d="M5 7V5a3 3 0 0 1 6 0v2h.5A1.5 1.5 0 0 1 13 8.5v5a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 3 13.5v-5A1.5 1.5 0 0 1 4.5 7H5zm1.5 0h3V5a1.5 1.5 0 0 0-3 0v2z"/></svg></button></li>
+                  <li><button type="button" disabled aria-disabled="true"><b>9</b>Chapter 9 · The Year Everything Signed Itself<svg class="x-lock" viewBox="0 0 16 16" aria-label="Locked" role="img"><path fill="currentColor" d="M5 7V5a3 3 0 0 1 6 0v2h.5A1.5 1.5 0 0 1 13 8.5v5a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 3 13.5v-5A1.5 1.5 0 0 1 4.5 7H5zm1.5 0h3V5a1.5 1.5 0 0 0-3 0v2z"/></svg></button></li>
+                  <li><button type="button" disabled aria-disabled="true"><b>10</b>Chapter 10 · Kinny Gets a Body<svg class="x-lock" viewBox="0 0 16 16" aria-label="Locked" role="img"><path fill="currentColor" d="M5 7V5a3 3 0 0 1 6 0v2h.5A1.5 1.5 0 0 1 13 8.5v5a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 3 13.5v-5A1.5 1.5 0 0 1 4.5 7H5zm1.5 0h3V5a1.5 1.5 0 0 0-3 0v2z"/></svg></button></li>
+                  <li><button type="button" disabled aria-disabled="true"><b>11</b>Chapter 11 · Toronto, Dubai, and a Dhaba in Melbourne<svg class="x-lock" viewBox="0 0 16 16" aria-label="Locked" role="img"><path fill="currentColor" d="M5 7V5a3 3 0 0 1 6 0v2h.5A1.5 1.5 0 0 1 13 8.5v5a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 3 13.5v-5A1.5 1.5 0 0 1 4.5 7H5zm1.5 0h3V5a1.5 1.5 0 0 0-3 0v2z"/></svg></button></li>
+                  <li><button type="button" disabled aria-disabled="true"><b>12</b>Chapter 12 · The Quantum Winter<svg class="x-lock" viewBox="0 0 16 16" aria-label="Locked" role="img"><path fill="currentColor" d="M5 7V5a3 3 0 0 1 6 0v2h.5A1.5 1.5 0 0 1 13 8.5v5a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 3 13.5v-5A1.5 1.5 0 0 1 4.5 7H5zm1.5 0h3V5a1.5 1.5 0 0 0-3 0v2z"/></svg></button></li>
+                  <li><button type="button" disabled aria-disabled="true"><b>13</b>Chapter 13 · Hands That Think<svg class="x-lock" viewBox="0 0 16 16" aria-label="Locked" role="img"><path fill="currentColor" d="M5 7V5a3 3 0 0 1 6 0v2h.5A1.5 1.5 0 0 1 13 8.5v5a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 3 13.5v-5A1.5 1.5 0 0 1 4.5 7H5zm1.5 0h3V5a1.5 1.5 0 0 0-3 0v2z"/></svg></button></li>
+                  <li><button type="button" disabled aria-disabled="true"><b>14</b>Chapter 14 · The Knot, Retied<svg class="x-lock" viewBox="0 0 16 16" aria-label="Locked" role="img"><path fill="currentColor" d="M5 7V5a3 3 0 0 1 6 0v2h.5A1.5 1.5 0 0 1 13 8.5v5a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 3 13.5v-5A1.5 1.5 0 0 1 4.5 7H5zm1.5 0h3V5a1.5 1.5 0 0 0-3 0v2z"/></svg></button></li>
+                  <li><button type="button" disabled aria-disabled="true"><b>15</b>Chapter 15 · Night Shift, Again<svg class="x-lock" viewBox="0 0 16 16" aria-label="Locked" role="img"><path fill="currentColor" d="M5 7V5a3 3 0 0 1 6 0v2h.5A1.5 1.5 0 0 1 13 8.5v5a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 3 13.5v-5A1.5 1.5 0 0 1 4.5 7H5zm1.5 0h3V5a1.5 1.5 0 0 0-3 0v2z"/></svg></button></li>
+                  <li><button type="button" disabled aria-disabled="true"><b>16</b>Epilogue · The Time Capsule<svg class="x-lock" viewBox="0 0 16 16" aria-label="Locked" role="img"><path fill="currentColor" d="M5 7V5a3 3 0 0 1 6 0v2h.5A1.5 1.5 0 0 1 13 8.5v5a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 3 13.5v-5A1.5 1.5 0 0 1 4.5 7H5zm1.5 0h3V5a1.5 1.5 0 0 0-3 0v2z"/></svg></button></li>
+                </ol>
+                <button class="x-more x-tracks-toggle" type="button" aria-expanded="false" aria-controls="x-tracks">Show all chapters</button>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="section x-fade" id="photos">
+          <div class="head">
+            <p class="head__eyebrow">Photos</p>
+            <h2>Moments</h2>
+            <p class="head__sub">Everyday moments, travel and life.</p>
+          </div>
+          <article class="x-video">
+            <div class="x-video__frame">
+              <video src="dehradun_trip.mp4" controls playsinline muted loop preload="metadata" aria-label="Dehradun trip video"></video>
+              <img class="x-video__poster" src="dehradun_poster.jpg" alt="" aria-hidden="true" />
+            </div>
+            <div class="x-video__copy">
+              <p class="x-video__tag"><span class="x-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Featured video · 54 s</p>
+              <h3>Dehradun trip · Oct 2026</h3>
+              <p>Plays muted as it scrolls into view; tap for sound.</p>
+            </div>
+          </article>
+          <figure class="band">
+            <img src="photos.jpg" alt="A camera, lenses and travel prints on dark wood" loading="lazy" />
+          </figure>
+          <div class="x-gallery">
+            <button type="button" aria-label="Enlarge: Satbeer with a guitar"><img src="guitar_selfie.jpg" alt="Satbeer in a green kurta with a guitar behind him" loading="lazy" /></button>
+            <button type="button" aria-label="Enlarge: Satbeer with friends at Culture Day"><img src="friends_culture_day.jpg" alt="Satbeer with four colleague friends at an office culture day" loading="lazy" /></button>
+            <button type="button" aria-label="Enlarge: Satbeer in the Culture Day photo frame"><img src="culture_day_frame.jpg" alt="Satbeer inside an 'Our Culture. Our Voices.' photo frame" loading="lazy" /></button>
+            <button type="button" aria-label="Enlarge: Satbeer at a festive event"><img src="event_stalls.jpg" alt="Satbeer at a festive event among the stalls" loading="lazy" /></button>
+          </div>
+          <dialog class="x-lightbox" aria-label="Photo">
+            <button class="x-close" type="button" aria-label="Close">×</button>
+            <figure></figure>
+          </dialog>
+        </section>
+
+        <section class="section x-fade" id="connect">
+          <div class="x-connect">
+            <h2>Say hello.</h2>
+            <p>Follow along on Instagram for the latest songs, experiments and moments.</p>
+            <div class="links">
+              <a class="btn x-mag x-cta" href="https://www.instagram.com/satbes/" target="_blank" rel="noopener">Instagram @satbes</a>
+              <a class="btn x-mag x-ghost" href="https://www.linkedin.com/in/satbeer-singh-b363b380/" target="_blank" rel="noopener">LinkedIn</a>
+              <a class="btn x-mag x-ghost" href="https://www.facebook.com/share/1DAANoEDpK/" target="_blank" rel="noopener">Facebook</a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="x-foot">
+        <a class="x-logo" href="#top" aria-label="Satbeer Creations, back to top"><img src="logo.png" alt="Satbeer Creations" /></a>
+        <p>© 2026 Satbeer Creations · lifewithsatbeer.com</p>
+        <p class="fineprint">Some images on this site are AI-generated.</p>
+      </footer>
+    </div>
+    <script src="hark.js"></script>
+    <script>
+      (function () {
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+        // Stagger order for cards and gallery tiles.
+        document.querySelectorAll(".cards, .x-gallery").forEach(function (g) {
+          [].forEach.call(g.children, function (c, i) { c.style.setProperty("--i", i); });
+        });
+
+        // Type the hero subline in, letter by letter; screen readers get the whole line.
+        var sub = document.querySelector(".x-sub");
+        if (sub && !reduce) {
+          var text = sub.textContent;
+          sub.textContent = "";
+          var vis = document.createElement("span");
+          text.split("").forEach(function (ch, i) {
+            var s = document.createElement("span");
+            s.className = "x-ch";
+            s.style.setProperty("--i", i);
+            s.textContent = ch;
+            vis.appendChild(s);
+          });
+          sub.appendChild(vis);
+          sub.classList.add("x-typing");
+          setTimeout(function () { sub.classList.remove("x-typing"); }, 750 + text.length * 42 + 1800);
+        }
+
+        // Scroll progress and hero parallax, one frame at a time.
+        var bar = document.querySelector(".x-progress");
+        var heroImg = document.querySelector(".x-hero-media .hero__img");
+        var ticking = false;
+        function onFrame() {
+          ticking = false;
+          var max = document.documentElement.scrollHeight - window.innerHeight;
+          var y = window.scrollY;
+          bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, y / max) : 0) + ")";
+          if (heroImg && !reduce && y < window.innerHeight * 1.2) heroImg.style.setProperty("--py", (y * 0.12).toFixed(1) + "px");
+        }
+        window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(onFrame); } }, { passive: true });
+        window.addEventListener("resize", onFrame);
+        onFrame();
+
+        // Endless tool marquee: a hidden second copy makes the loop seamless.
+        var marquee = document.querySelector(".x-marquee");
+        if (marquee && !reduce) {
+          var list = marquee.querySelector(".x-tools");
+          [].slice.call(list.children).forEach(function (li) {
+            var c = li.cloneNode(true);
+            c.setAttribute("aria-hidden", "true");
+            list.appendChild(c);
+          });
+          marquee.classList.add("is-looping");
+        }
+
+        // Song cards tilt toward the pointer or finger.
+        if (!reduce) {
+          document.querySelectorAll(".x-song").forEach(function (card) {
+            function tilt(e) {
+              var r = card.getBoundingClientRect();
+              var x = (e.clientX - r.left) / r.width - 0.5;
+              var y = (e.clientY - r.top) / r.height - 0.5;
+              card.classList.add("is-tilting");
+              card.style.setProperty("--ry", (x * 10).toFixed(2) + "deg");
+              card.style.setProperty("--rx", (-y * 8).toFixed(2) + "deg");
+            }
+            function reset() {
+              card.classList.remove("is-tilting");
+              card.style.setProperty("--rx", "0deg");
+              card.style.setProperty("--ry", "0deg");
+            }
+            card.addEventListener("pointermove", tilt);
+            card.addEventListener("pointerdown", tilt);
+            card.addEventListener("pointerleave", reset);
+            card.addEventListener("pointerup", function (e) { if (e.pointerType !== "mouse") reset(); });
+            card.addEventListener("pointercancel", reset);
+          });
+        }
+
+        // Magnetic buttons on mouse and trackpad.
+        if (!reduce && finePointer) {
+          document.querySelectorAll(".x-mag").forEach(function (b) {
+            b.addEventListener("pointermove", function (e) {
+              var r = b.getBoundingClientRect();
+              b.style.setProperty("--mx", ((e.clientX - r.left - r.width / 2) * 0.28).toFixed(1) + "px");
+              b.style.setProperty("--my", ((e.clientY - r.top - r.height / 2) * 0.4).toFixed(1) + "px");
+            });
+            b.addEventListener("pointerleave", function () {
+              b.style.setProperty("--mx", "0px");
+              b.style.setProperty("--my", "0px");
+            });
+          });
+        }
+
+        // Featured video: muted loop while in view, paused when it leaves.
+        var video = document.querySelector(".x-video video");
+        if (video) {
+          // Hide the poster once the video has started.
+          video.addEventListener("playing", function () { video.closest(".x-video").classList.add("is-playing"); });
+        }
+        if (video && "IntersectionObserver" in window && !reduce) {
+          var vio = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              if (e.isIntersecting) {
+                if (video.paused && !video.dataset.userPaused) { var p = video.play(); if (p && p.catch) p.catch(function () {}); }
+              } else if (!video.paused) {
+                video.dataset.auto = "1";
+                video.pause();
+              }
+            });
+          }, { threshold: 0.5 });
+          vio.observe(video);
+          video.addEventListener("pause", function () {
+            if (video.dataset.auto) { delete video.dataset.auto; return; }
+            var r = video.getBoundingClientRect();
+            if (r.top < window.innerHeight && r.bottom > 0) video.dataset.userPaused = "1";
+          });
+          video.addEventListener("play", function () { delete video.dataset.userPaused; });
+        }
+
+        // Fade sections in as they scroll into view.
+        var items = document.querySelectorAll(".x-fade");
+        if ("IntersectionObserver" in window) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+            });
+          }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
+          items.forEach(function (el) { io.observe(el); });
+        } else {
+          items.forEach(function (el) { el.classList.add("is-in"); });
+        }
+
+        // Mark the current section in the top bar.
+        var links = document.querySelectorAll(".x-bar nav a");
+        if ("IntersectionObserver" in window) {
+          var nio = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              if (!e.isIntersecting) return;
+              links.forEach(function (a) { a.setAttribute("aria-current", a.getAttribute("href") === "#" + e.target.id ? "true" : "false"); });
+            });
+          }, { rootMargin: "-45% 0px -50% 0px" });
+          ["tech", "music", "writings", "novel", "photos", "connect"].forEach(function (id) { var s = document.getElementById(id); if (s) nio.observe(s); });
+        }
+
+        // Read more toggle for long writings on phones.
+        document.querySelectorAll(".x-writing--long .x-more").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var card = b.closest(".x-writing");
+            var open = card.classList.toggle("is-open");
+            b.setAttribute("aria-expanded", open ? "true" : "false");
+            b.textContent = open ? "Show less" : "Read more";
+          });
+        });
+
+        // Audiobook playlist: tap a chapter to play it; the next one follows when it ends.
+        var book = document.querySelector(".x-audio");
+        if (book) {
+          var player = book.querySelector("audio");
+          var tracks = [].slice.call(book.querySelectorAll(".x-tracks button[data-src]:not([disabled])"));
+          var current = 0;
+          if (player) player.setAttribute("src", tracks[0].dataset.src);
+          function playTrack(i) {
+            current = i;
+            tracks.forEach(function (t, j) { t.setAttribute("aria-current", j === i ? "true" : "false"); });
+            player.setAttribute("src", tracks[i].dataset.src);
+            player.load();
+            var p = player.play();
+            if (p && p.catch) p.catch(function () {});
+          }
+          if (player) tracks.forEach(function (t, i) { t.addEventListener("click", function () { playTrack(i); }); });
+          if (player) player.addEventListener("ended", function () { if (current < tracks.length - 1) playTrack(current + 1); });
+          var toggle = book.querySelector(".x-tracks-toggle");
+          toggle.addEventListener("click", function () {
+            var open = book.classList.toggle("is-open");
+            toggle.setAttribute("aria-expanded", open ? "true" : "false");
+            toggle.textContent = open ? "Show fewer chapters" : "Show all chapters";
+          });
+        }
+
+        // Tap to enlarge: show a copy of the tapped photo in a dialog.
+        var dlg = document.querySelector(".x-lightbox");
+        var holder = dlg.querySelector("figure");
+        document.querySelectorAll(".x-gallery button").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var img = b.querySelector("img").cloneNode(true);
+            img.removeAttribute("loading");
+            holder.replaceChildren(img);
+            if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+          });
+        });
+        dlg.querySelector(".x-close").addEventListener("click", function () { dlg.close(); });
+        dlg.addEventListener("click", function (e) { if (e.target === dlg || e.target === holder) dlg.close(); });
+      })();
+    </script>
+  </body>
+</html>
