@@ -172,6 +172,29 @@ footer p{margin:0}footer .fine{margin:0;color:#c3c0d6}
 .hl.l1{--d:-14px}.hl.l2{--d:-30px}.hl.l3{--d:-46px}
 @keyframes hl{from{transform:translateY(0)}to{transform:translateY(var(--d,0))}}
 }}
+/* mockup 1: first screen */
+@media (min-width:901px){
+.cover{padding-top:18px}
+.mast h1{font-size:clamp(64px,10vw,140px);line-height:.95}
+.mast .tag{margin-top:4px}
+.water{font-size:clamp(120px,19vw,270px);inset:-6% 0 auto}
+.coverg{margin-top:28px}
+.coverg .arch{justify-self:center;width:clamp(260px,calc((100svh - 350px)*.75),400px)}
+}
+@media (max-width:900px){.coverg .arch{max-width:270px}.coverg{gap:22px}.mast .tag{margin-top:4px}}
+/* mockup 2: profile */
+.cols{columns:auto;max-width:58ch;font-size:22px}
+/* mockup 3: song cards */
+@media (min-width:861px){
+#music{padding-top:64px}
+#music .sleeves{margin-top:28px}
+.song .mandala{aspect-ratio:auto;height:160px;padding:10px 0}
+}
+/* small fix: all menu items visible on phones */
+@media (max-width:760px){header nav{justify-content:space-between;gap:0}header nav a{padding:6px 8px}}
+.coverg .arch img{transform:none;object-position:88% 50%}
+.cols p+p{clear:left}
+@media (max-width:900px){.coverg .arch{max-width:225px}.coverg .intro p{font-size:20px;margin:0}.coverg .intro .btns{margin-top:14px}}
 </style>
 <meta name="theme-color" content="#1b1f5e"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231b1f5e%27/%3E%3Cpath d=%27M32 8 52 32 32 56 12 32Z%27 fill=%27none%27 stroke=%27%23f5b21a%27 stroke-width=%275%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%277%27 fill=%27%23c92c6c%27/%3E%3C/svg%3E"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","name":"Satbeer Singh","url":"https://lifewithsatbeer.github.io/","jobTitle":"Service Delivery Manager","sameAs":["https://www.instagram.com/satbes/","https://www.linkedin.com/in/satbeer-singh-b363b380/"]},{"@type":"Book","name":"The Knot That Moves","author":{"@type":"Person","name":"Satbeer Singh"},"inLanguage":["en","hi"],"url":"https://www.amazon.in/dp/B0HVJ9B8CM"}]}</script></head>
 <body>
